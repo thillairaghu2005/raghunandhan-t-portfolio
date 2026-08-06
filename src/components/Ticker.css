@@ -1,0 +1,52 @@
+/* ===================================================================
+   TICKER
+   =================================================================== */
+.ticker {
+  background: var(--orange);
+  overflow: hidden;
+  padding: 14px 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.15);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: tickerScroll 22s linear infinite;
+}
+
+.ticker-item {
+  font-family: var(--f-hero);
+  font-size: 0.95rem;
+  letter-spacing: 3px;
+  color: var(--white);
+  white-space: nowrap;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+}
+
+.ticker-sep {
+  margin-left: 14px;
+  opacity: 0.5;
+}
+
+@keyframes tickerScroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ===================================================================
+   RESPONSIVE — MOBILE (max 768px)
+   =================================================================== */
+@media (max-width: 768px) {
+
+  .ticker-item {
+    font-size: 0.85rem;
+  }
+}

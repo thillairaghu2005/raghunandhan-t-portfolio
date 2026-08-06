@@ -1,0 +1,150 @@
+/* ===================================================================
+   SKILLS BENTO
+   =================================================================== */
+.skills-bento {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.sk-intro {
+  padding-right: 20px;
+}
+
+.sk-headline {
+  font-family: var(--f-hero);
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  line-height: 0.9;
+  letter-spacing: -2px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.sk-sub {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--muted-dark);
+  max-width: 320px;
+}
+
+.sk-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.sk-card {
+  background: var(--cream-2);
+  border: 1px solid rgba(8, 8, 8, 0.1);
+  border-radius: var(--r-md);
+  padding: 28px 32px;
+  transition: border-color 0.3s, transform 0.3s;
+}
+
+.sk-card:hover {
+  border-color: var(--orange);
+  transform: translateY(-3px);
+}
+
+.sk-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 14px;
+}
+
+.sk-name {
+  font-family: var(--f-hero);
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.sk-pct {
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  color: var(--orange);
+  letter-spacing: 1px;
+}
+
+.sk-bar-bg {
+  height: 3px;
+  background: rgba(8, 8, 8, 0.12);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.sk-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--orange), #ff7744);
+  border-radius: 100px;
+  transition: width 1.2s var(--ease);
+}
+
+/* ===================================================================
+   RESPONSIVE — TABLET (max 1024px)
+   =================================================================== */
+@media (max-width: 1024px) {
+
+  /* Skills: stack intro + grid */
+  .skills-bento {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .sk-intro {
+    padding-right: 0;
+  }
+}
+
+/* ===================================================================
+   RESPONSIVE — MOBILE (max 768px)
+   =================================================================== */
+@media (max-width: 768px) {
+
+  .skills-bento {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .sk-intro {
+    padding-right: 0;
+  }
+
+  .sk-headline {
+    font-size: clamp(2.4rem, 10vw, 3.8rem);
+    margin-bottom: 16px;
+  }
+
+  .sk-sub {
+    font-size: 0.88rem;
+  }
+
+  .sk-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .sk-card {
+    padding: 22px 24px;
+  }
+
+  .sk-name {
+    font-size: 1.3rem;
+  }
+}
+
+/* ===================================================================
+   RESPONSIVE — SMALL MOBILE (max 480px)
+   =================================================================== */
+@media (max-width: 480px) {
+
+  .sk-name {
+    font-size: 1.2rem;
+  }
+
+  .sk-card {
+    padding: 18px 20px;
+  }
+}

@@ -1,5 +1,35 @@
-/* index.css — global baseline reset only */
+/* ===================================================================
+   GLOBAL — design tokens, reset, shared utilities & layout
+   Fonts: Anton (display), Space Grotesk (body), Space Mono (labels)
+   Palette: Deep black | Warm cream | Electric orange
+   (Loaded via <link> in index.html — not @import)
+   =================================================================== */
 
+/* ─── TOKENS ─────────────────────────────────────────────────────── */
+:root {
+  --black: #080808;
+  --black-2: #111111;
+  --black-3: #1a1a1a;
+  --cream: #f5f0e8;
+  --cream-2: #ece7de;
+  --orange: #ff4400;
+  --orange-dim: rgba(255, 68, 0, 0.15);
+  --white: #fafafa;
+  --muted: rgba(245, 240, 232, 0.45);
+  --muted-dark: rgba(8, 8, 8, 0.45);
+
+  --f-hero: 'Anton', sans-serif;
+  --f-body: 'Space Grotesk', sans-serif;
+  --f-mono: 'Space Mono', monospace;
+
+  --r-sm: 10px;
+  --r-md: 18px;
+  --r-lg: 24px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ─── RESET ──────────────────────────────────────────────────────── */
 *,
 *::before,
 *::after {
@@ -13,7 +43,146 @@ html {
 }
 
 body {
+  font-family: var(--f-body);
+  background: var(--cream);
+  color: var(--black);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.logo-dot {
+  color: var(--orange);
+}
+
+/* ─── UTILITIES ──────────────────────────────────────────────────── */
+.text-orange {
+  color: var(--orange);
+}
+
+.text-outline {
+  -webkit-text-stroke: 2px var(--black);
+  color: transparent;
+}
+
+.light {
+  color: var(--cream);
+}
+
+.arr {
+  display: inline-block;
+  transition: transform 0.25s var(--ease);
+}
+
+*:hover>.arr {
+  transform: translateX(4px);
+}
+
+/* ─── CONTAINER ──────────────────────────────────────────────────── */
+.container {
+  width: 92%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* ─── SECTION LABELS ─────────────────────────────────────────────── */
+.sec-label {
+  font-family: var(--f-mono);
+  font-size: 0.68rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted-dark);
+  margin-bottom: 56px;
+}
+
+.sec-label.light {
+  color: var(--muted);
+}
+
+/* ─── SECTION SPACING ─────────────────────────────────────────────── */
+.section {
+  padding: 130px 0;
+}
+
+.section--cream {
+  background: var(--cream);
+}
+
+.section--dark {
+  background: var(--black);
+}
+
+/* Anchor sections: keep clear of the fixed navbar on jump */
+section[id] {
+  scroll-margin-top: 80px;
+}
+
+#hero {
+  scroll-margin-top: 0;
+}
+
+/* ===================================================================
+   RESPONSIVE — GLOBAL (max 768px)
+   =================================================================== */
+@media (max-width: 768px) {
+
+  .section {
+    padding: 80px 0;
+  }
+
+  .container {
+    width: 94%;
+  }
+
+  .sec-label {
+    margin-bottom: 36px;
+    font-size: 0.62rem;
+  }
+}
+
+/* ===================================================================
+   RESPONSIVE — GLOBAL (max 480px)
+   =================================================================== */
+@media (max-width: 480px) {
+
+  .section {
+    padding: 64px 0;
+  }
+
+  .container {
+    width: 92%;
+  }
+}
+
+/* ===================================================================
+   ACCESSIBILITY — REDUCED MOTION
+   =================================================================== */
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  /* Dampen continuous/looping animations (component CSS loads after this,
+     so these accessibility overrides must win regardless of order) */
+  .hero-glow,
+  .scroll-bar,
+  .ticker-track,
+  .pulse {
+    animation: none !important;
+  }
+
+  .sk-bar-fill {
+    transition: none !important;
+  }
 }

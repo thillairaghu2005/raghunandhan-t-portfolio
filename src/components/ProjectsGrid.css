@@ -1,0 +1,146 @@
+/* ===================================================================
+   PROJECTS BENTO
+   =================================================================== */
+.projects-bento {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 14px;
+}
+
+.pb-card {
+  background: var(--black-2);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--r-lg);
+  padding: 44px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  cursor: pointer;
+  transition: border-color 0.3s var(--ease), background 0.3s, transform 0.3s var(--ease);
+}
+
+.pb-card:hover {
+  border-color: rgba(255, 68, 0, 0.45);
+  background: #141414;
+  transform: translateY(-5px);
+}
+
+/* Card sizes */
+.pb-card--large {
+  grid-column: span 7;
+}
+
+.pb-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pb-index {
+  font-family: var(--f-mono);
+  font-size: 0.68rem;
+  letter-spacing: 2px;
+}
+
+.pb-year {
+  font-family: var(--f-mono);
+  font-size: 0.68rem;
+  color: rgba(245, 240, 232, 0.28);
+}
+
+.pb-name {
+  font-family: var(--f-hero);
+  font-size: clamp(1.6rem, 2.5vw, 2.4rem);
+  text-transform: uppercase;
+  color: var(--white);
+  line-height: 1;
+  letter-spacing: 0.5px;
+}
+
+.pb-desc {
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--muted);
+  flex: 1;
+}
+
+.pb-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.pb-type {
+  font-family: var(--f-mono);
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(245, 240, 232, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 4px 14px;
+  border-radius: 100px;
+}
+
+.pb-arrow {
+  font-size: 1.4rem;
+  color: var(--orange);
+  transition: transform 0.25s var(--ease);
+}
+
+.pb-card:hover .pb-arrow {
+  transform: translate(4px, -4px);
+}
+
+/* ===================================================================
+   RESPONSIVE — TABLET (max 1024px)
+   =================================================================== */
+@media (max-width: 1024px) {
+
+  /* Projects: single column */
+  .projects-bento {
+    grid-template-columns: 1fr;
+  }
+
+  .pb-card--large {
+    grid-column: span 1;
+  }
+}
+
+/* ===================================================================
+   RESPONSIVE — MOBILE (max 768px)
+   =================================================================== */
+@media (max-width: 768px) {
+
+  .projects-bento {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .pb-card--large {
+    grid-column: 1;
+  }
+
+  .pb-card {
+    padding: 30px 24px;
+    gap: 12px;
+  }
+
+  .pb-name {
+    font-size: clamp(1.4rem, 6vw, 2rem);
+  }
+}
+
+/* ===================================================================
+   RESPONSIVE — SMALL MOBILE (max 480px)
+   =================================================================== */
+@media (max-width: 480px) {
+
+  .pb-card {
+    padding: 24px 20px;
+  }
+
+  .pb-name {
+    font-size: clamp(1.3rem, 7vw, 1.8rem);
+  }
+}

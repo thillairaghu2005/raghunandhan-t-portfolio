@@ -1,0 +1,197 @@
+/* ===================================================================
+   ACHIEVEMENTS BENTO
+   =================================================================== */
+.ach-bento {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 14px;
+}
+
+.ach-card {
+  border-radius: var(--r-lg);
+  padding: 44px 40px;
+  border: 1px solid rgba(8, 8, 8, 0.1);
+  background: var(--cream-2);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: border-color 0.3s var(--ease), transform 0.3s var(--ease);
+}
+
+.ach-card:hover {
+  border-color: rgba(255, 68, 0, 0.4);
+  transform: translateY(-5px);
+}
+
+/* Featured — large */
+.ach-card--feat {
+  grid-column: 1 / 7;
+  background: var(--black);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.ach-card--feat:hover {
+  border-color: rgba(255, 68, 0, 0.45);
+}
+
+.ach-card--feat .ach-roman {
+  color: rgba(255, 68, 0, 0.18);
+}
+
+.ach-card--feat .ach-title,
+.ach-card--feat .ach-desc {
+  color: var(--white);
+}
+
+.ach-card--feat .ach-desc {
+  color: var(--muted);
+}
+
+/* Dark cards */
+.ach-card--dark {
+  grid-column: span 3;
+  background: var(--black-2);
+  border-color: rgba(255, 255, 255, 0.05);
+}
+
+.ach-card--dark .ach-roman {
+  color: rgba(255, 68, 0, 0.14);
+}
+
+.ach-card--dark .ach-title {
+  color: var(--white);
+}
+
+.ach-card--dark .ach-desc {
+  color: var(--muted);
+}
+
+.ach-card--dark:hover {
+  border-color: rgba(255, 68, 0, 0.45);
+}
+
+/* CTA card */
+.ach-card--cta {
+  grid-column: 7 / -1;
+  background: var(--orange);
+  border-color: transparent;
+  justify-content: space-between;
+  min-height: 180px;
+}
+
+.ach-card--cta:hover {
+  border-color: transparent;
+  transform: translateY(-5px);
+}
+
+.ach-cta-text {
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.5;
+}
+
+.ach-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--white);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  padding-bottom: 4px;
+  transition: border-color 0.2s;
+}
+
+.ach-link:hover {
+  border-color: var(--white);
+}
+
+.ach-roman {
+  font-family: var(--f-hero);
+  font-size: 5rem;
+  line-height: 1;
+  color: var(--orange-dim);
+}
+
+.ach-title {
+  font-family: var(--f-hero);
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  line-height: 1;
+}
+
+.ach-desc {
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--muted-dark);
+}
+
+/* ===================================================================
+   RESPONSIVE — TABLET (max 1024px)
+   =================================================================== */
+@media (max-width: 1024px) {
+
+  /* Achievements: 2-col */
+  .ach-bento {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ach-card--feat {
+    grid-column: 1 / -1;
+  }
+
+  .ach-card--dark {
+    grid-column: span 1;
+  }
+
+  .ach-card--cta {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ===================================================================
+   RESPONSIVE — MOBILE (max 768px)
+   =================================================================== */
+@media (max-width: 768px) {
+
+  .ach-bento {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .ach-card--feat,
+  .ach-card--dark,
+  .ach-card--cta {
+    grid-column: 1;
+  }
+
+  .ach-card {
+    padding: 32px 28px;
+    gap: 12px;
+  }
+
+  .ach-roman {
+    font-size: 3.5rem;
+  }
+
+  .ach-title {
+    font-size: 1.3rem;
+  }
+
+  .ach-desc {
+    font-size: 0.85rem;
+  }
+}
+
+/* ===================================================================
+   RESPONSIVE — SMALL MOBILE (max 480px)
+   =================================================================== */
+@media (max-width: 480px) {
+
+  .ach-card {
+    padding: 28px 22px;
+  }
+}

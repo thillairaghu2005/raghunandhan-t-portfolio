@@ -1,0 +1,220 @@
+/* ===================================================================
+   ABOUT BENTO
+   =================================================================== */
+.about-bento {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto auto;
+  gap: 16px;
+}
+
+/* Bento base card */
+.ab-card {
+  background: var(--cream-2);
+  border: 1px solid rgba(8, 8, 8, 0.1);
+  border-radius: var(--r-lg);
+  padding: 44px 40px;
+  transition: border-color 0.3s var(--ease), transform 0.3s var(--ease);
+}
+
+.ab-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 68, 0, 0.35);
+}
+
+/* Intro — 8 cols */
+.ab-card--intro {
+  grid-column: 1 / 9;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 54px 52px;
+}
+
+.ab-headline {
+  font-family: var(--f-hero);
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  line-height: 1;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+}
+
+.ab-body {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--muted-dark);
+  max-width: 520px;
+}
+
+/* Tags card */
+.ab-card--tags {
+  grid-column: 1 / 7;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ab-tags-label {
+  font-family: var(--f-mono);
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted-dark);
+}
+
+.ab-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ab-tag {
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  letter-spacing: 1px;
+  border: 1px solid rgba(8, 8, 8, 0.2);
+  padding: 6px 16px;
+  border-radius: 100px;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.ab-tag:hover {
+  background: var(--orange);
+  color: var(--white);
+  border-color: var(--orange);
+}
+
+/* Location card */
+.ab-card--location {
+  grid-column: 7 / 13;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 160px;
+  background: var(--orange);
+  border-color: transparent;
+}
+
+.ab-card--location:hover {
+  border-color: transparent;
+}
+
+.ab-loc-label {
+  font-family: var(--f-mono);
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.ab-loc-val {
+  font-family: var(--f-hero);
+  font-size: 1.8rem;
+  color: var(--white);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.ab-loc-dot {
+  display: flex;
+  align-items: center;
+}
+
+.pulse {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--white);
+  opacity: 0.8;
+  animation: pulseDot 2s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.5);
+  }
+
+  50% {
+    box-shadow: 0 0 0 8px rgba(255, 255, 255, 0);
+  }
+}
+
+/* ===================================================================
+   RESPONSIVE — TABLET (max 1024px)
+   =================================================================== */
+@media (max-width: 1024px) {
+
+  /* About bento: collapse 12-col to 2-col */
+  .about-bento {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ab-card--intro {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .ab-card--tags {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .ab-card--location {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+}
+
+/* ===================================================================
+   RESPONSIVE — MOBILE (max 768px)
+   =================================================================== */
+@media (max-width: 768px) {
+
+  .about-bento {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .ab-card--intro,
+  .ab-card--tags,
+  .ab-card--location {
+    grid-column: 1;
+  }
+
+  .ab-card--intro {
+    padding: 36px 28px;
+  }
+
+  .ab-headline {
+    font-size: clamp(1.8rem, 8vw, 2.8rem);
+  }
+
+  .ab-body {
+    font-size: 0.88rem;
+  }
+
+  .ab-loc-val {
+    font-size: 1.4rem;
+  }
+}
+
+/* ===================================================================
+   RESPONSIVE — SMALL MOBILE (max 480px)
+   =================================================================== */
+@media (max-width: 480px) {
+
+  .ab-headline {
+    font-size: clamp(1.6rem, 9vw, 2.2rem);
+  }
+
+  .ab-card--intro {
+    padding: 28px 20px;
+  }
+}
