@@ -1,48 +1,52 @@
 import './Skills.css';
+import useReveal from '../hooks/useReveal';
 
-const skills = [
-  { name: 'React', pct: 95 },
-  { name: 'Node.js', pct: 91 },
-  { name: 'TypeScript', pct: 88 },
-  { name: 'Python', pct: 83 },
-  { name: 'Java', pct: 85 },
-  { name: 'Unreal Engine 5', pct: 85 },
+const skillGroups = [
+  {
+    name: 'Technical',
+    items: ['Java', 'Python (basic)', 'C (basic)', 'React', 'Node.js', 'Next.js', 'MySQL', 'Git/GitHub', 'OOP', 'DSA', 'Generative AI basics'],
+  },
+  {
+    name: 'Soft Skills',
+    items: ['Problem solving', 'Analytical thinking', 'Communication', 'Team collaboration', 'Time management'],
+  },
 ];
 
-const Skills = () => (
-  <section id="skills" className="section section--cream">
-    <div className="container">
-      <div className="sec-label">04 — TECHNICAL STACK</div>
+const Skills = () => {
+  const { ref, isVisible } = useReveal();
 
-      <div className="skills-bento">
+  return (
+    <section id="skills" className={`section section--cream${isVisible ? ' is-visible' : ''}`} data-reveal ref={ref}>
+      <div className="container">
+        <div className="sec-label">04 — TECHNICAL STACK</div>
+
+        <div className="skills-bento">
         {/* Intro card takes full left column */}
         <div className="sk-intro">
-          <h2 className="sk-headline">
+          <h2 className="sk-headline section-title">
             Precision<br />
             <span className="text-orange">Tools.</span>
           </h2>
-          <p className="sk-sub">
+          <p className="sk-sub body-text">
             A curated stack built for scalability, speed, and long-term maintainability.
           </p>
         </div>
 
         {/* Skills grid */}
         <div className="sk-grid">
-          {skills.map((s, i) => (
-            <div key={i} className="sk-card">
-              <div className="sk-row">
-                <span className="sk-name">{s.name}</span>
-                <span className="sk-pct">{s.pct}%</span>
-              </div>
-              <div className="sk-bar-bg">
-                <div className="sk-bar-fill" style={{ width: `${s.pct}%` }} />
-              </div>
+          {skillGroups.map((group) => (
+            <div key={group.name} className="sk-card sk-card--group">
+              <h3 className="sk-group-name">{group.name}</h3>
+              <ul className="sk-group-list">
+                {group.items.map((item) => <li key={item} className="caption">{item}</li>)}
+              </ul>
             </div>
           ))}
         </div>
+        </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 export default Skills;

@@ -2,7 +2,7 @@
   "name": "raghunandhan-portfolio",
   "private": true,
   "version": "1.0.0",
-  "description": "Portfolio of Raghunandhan T — Software Engineer crafting high-performance, scalable systems.",
+  "description": "Portfolio of Raghunandhan T, a Computer Science Engineering student from Chennai.",
   "type": "module",
   "license": "MIT",
   "author": "Raghunandhan T <raghunandhanthillai0@gmail.com>",
@@ -10,9 +10,14 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "audit": "node scripts/audit.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@vercel/analytics": "^2.0.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },

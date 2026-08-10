@@ -33,16 +33,18 @@
 }
 
 .ab-headline {
-  font-family: var(--f-hero);
-  font-size: clamp(2rem, 4.5vw, 4rem);
+  font-size: var(--fs-heading-xl);
   line-height: 1;
-  letter-spacing: -1px;
-  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/* Lines may wrap individually on small screens instead of overflowing */
+.ab-line {
+  display: block;
 }
 
 .ab-body {
-  font-size: 1rem;
-  line-height: 1.75;
+  font-size: var(--fs-body);
   color: var(--muted-dark);
   max-width: 520px;
 }
@@ -58,8 +60,9 @@
 
 .ab-tags-label {
   font-family: var(--f-mono);
-  font-size: 0.65rem;
-  letter-spacing: 2px;
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-label);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--muted-dark);
 }
@@ -71,9 +74,7 @@
 }
 
 .ab-tag {
-  font-family: var(--f-mono);
-  font-size: 0.72rem;
-  letter-spacing: 1px;
+  letter-spacing: 0.05em;
   border: 1px solid rgba(8, 8, 8, 0.2);
   padding: 6px 16px;
   border-radius: 100px;
@@ -104,17 +105,19 @@
 
 .ab-loc-label {
   font-family: var(--f-mono);
-  font-size: 0.65rem;
-  letter-spacing: 2px;
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-label);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.65);
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .ab-loc-val {
   font-family: var(--f-hero);
-  font-size: 1.8rem;
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-heading-m);
   color: var(--white);
-  letter-spacing: 1px;
+  letter-spacing: var(--tracking-logo);
   text-transform: uppercase;
   line-height: 1;
 }
@@ -193,15 +196,15 @@
   }
 
   .ab-headline {
-    font-size: clamp(1.8rem, 8vw, 2.8rem);
+    font-size: clamp(1.5rem, 6vw, 2.4rem);
   }
 
   .ab-body {
-    font-size: 0.88rem;
+    font-size: var(--fs-body-sm);
   }
 
   .ab-loc-val {
-    font-size: 1.4rem;
+    font-size: var(--fs-heading-m);
   }
 }
 
@@ -211,7 +214,7 @@
 @media (max-width: 480px) {
 
   .ab-headline {
-    font-size: clamp(1.6rem, 9vw, 2.2rem);
+    font-size: clamp(1.4rem, 7vw, 2rem);
   }
 
   .ab-card--intro {

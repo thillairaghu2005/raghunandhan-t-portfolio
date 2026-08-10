@@ -24,8 +24,9 @@
 
 .nav-logo {
   font-family: var(--f-hero);
-  font-size: 1.6rem;
-  letter-spacing: 3px;
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-heading-m);
+  letter-spacing: var(--tracking-logo);
   color: var(--white);
   text-transform: uppercase;
 }
@@ -36,11 +37,12 @@
 }
 
 .nav-links a {
-  font-family: var(--f-mono);
-  font-size: 0.7rem;
-  letter-spacing: 2px;
+  font-family: var(--f-body);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-button);
+  letter-spacing: var(--tracking-button);
   text-transform: uppercase;
-  color: rgba(250, 250, 250, 0.5);
+  color: rgba(250, 250, 250, 0.6);
   transition: color 0.2s;
 }
 
@@ -48,11 +50,13 @@
   color: var(--orange);
 }
 
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .nav-cta {
-  font-family: var(--f-mono);
-  font-size: 0.68rem;
-  letter-spacing: 2px;
-  text-transform: uppercase;
   background: var(--orange);
   color: var(--white);
   padding: 9px 22px;
@@ -63,6 +67,18 @@
 .nav-cta:hover {
   background: var(--white);
   color: var(--black);
+}
+
+.nav-cta.btn-outline {
+  background: transparent;
+  border: 1px solid rgba(250, 250, 250, 0.25);
+  padding: 8px 21px;
+}
+
+.nav-cta.btn-outline:hover {
+  background: transparent;
+  border-color: var(--orange);
+  color: var(--orange);
 }
 
 /* Hamburger (mobile only) */
@@ -139,8 +155,9 @@
 
 .nav-drawer-links a {
   font-family: var(--f-hero);
-  font-size: 2.2rem;
-  letter-spacing: 1px;
+  font-weight: var(--fw-bold);
+  font-size: clamp(1.9rem, 8vw, 2.2rem);
+  letter-spacing: var(--tracking-logo);
   text-transform: uppercase;
   color: var(--white);
   transition: color 0.2s;
@@ -154,9 +171,6 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: var(--f-mono);
-  font-size: 0.78rem;
-  letter-spacing: 2px;
   background: var(--orange);
   color: var(--white);
   padding: 13px 30px;
@@ -167,6 +181,17 @@
 .nav-drawer-links .nav-drawer-cta:hover {
   background: var(--white);
   color: var(--black);
+}
+
+.nav-drawer-links .nav-drawer-cta.btn-outline {
+  background: transparent;
+  border: 1px solid rgba(250, 250, 250, 0.25);
+}
+
+.nav-drawer-links .nav-drawer-cta.btn-outline:hover {
+  background: transparent;
+  border-color: var(--orange);
+  color: var(--orange);
 }
 
 /* ===================================================================
@@ -186,11 +211,15 @@
     display: none;
   }
 
+  .nav-actions {
+    display: none;
+  }
+
   .nav-burger {
     display: flex;
   }
 
   .nav-logo {
-    font-size: 1.2rem;
+    font-size: var(--fs-heading-m);
   }
 }

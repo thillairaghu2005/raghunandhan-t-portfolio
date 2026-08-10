@@ -17,8 +17,9 @@
 
 .ticker-item {
   font-family: var(--f-hero);
-  font-size: 0.95rem;
-  letter-spacing: 3px;
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-body-sm);
+  letter-spacing: var(--tracking-label);
   color: var(--white);
   white-space: nowrap;
   padding: 0 10px;
@@ -47,6 +48,6 @@
 @media (max-width: 768px) {
 
   .ticker-item {
-    font-size: 0.85rem;
+    font-size: var(--fs-body-sm);
   }
 }

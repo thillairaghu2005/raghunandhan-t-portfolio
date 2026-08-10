@@ -1,23 +1,27 @@
 import './ProjectsGrid.css';
+import useReveal from '../hooks/useReveal';
 
 const projects = [
   {
     index: '01',
     name: 'Panimalar Engineering College',
-    type: 'GPA : 7.5',
-    year: '2023 - 2027',
-    desc: 'Bachelor of Computer Science Engineering',
+    type: 'CGPA 7.2/10',
+    year: '2023–2027',
+    desc: 'B.E. Computer Science and Engineering',
     size: 'large',
     accent: '#ff4400',
   },
 ];
 
-const ProjectsGrid = () => (
-  <section id="education" className="section section--dark">
-    <div className="container">
-      <div className="sec-label light">02 — EDUCATION</div>
+const ProjectsGrid = () => {
+  const { ref, isVisible } = useReveal();
 
-      <div className="projects-bento">
+  return (
+    <section id="education" className={`section section--dark${isVisible ? ' is-visible' : ''}`} data-reveal ref={ref}>
+      <div className="container">
+        <div className="sec-label light">02 — EDUCATION</div>
+
+        <div className="projects-bento">
         {projects.map((p, i) => (
           <div key={i} className={`pb-card pb-card--${p.size}`}>
             <div className="pb-top">
@@ -32,9 +36,10 @@ const ProjectsGrid = () => (
             </div>
           </div>
         ))}
+        </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 export default ProjectsGrid;

@@ -50,9 +50,14 @@ const Navbar = () => {
           <a href="#contact">Contact</a>
         </div>
 
-        <a href="mailto:raghunandhanthillai0@gmail.com" className="nav-cta">
-          Hire Me
-        </a>
+        <div className="nav-actions">
+          <a href="mailto:raghunandhanthillai0@gmail.com" className="nav-cta button-text">
+            Hire Me
+          </a>
+          <a href="/resume.pdf" download target="_blank" rel="noreferrer" className="nav-cta btn-outline button-text">
+            Download Resume
+          </a>
+        </div>
 
         <button
           type="button"
@@ -84,8 +89,11 @@ const Navbar = () => {
           <a href="#skills" onClick={closeMenu}>Stack</a>
           <a href="#experience" onClick={closeMenu}>XP</a>
           <a href="#contact" onClick={closeMenu}>Contact</a>
-          <a href="mailto:raghunandhanthillai0@gmail.com" className="nav-drawer-cta" onClick={closeMenu}>
+          <a href="mailto:raghunandhanthillai0@gmail.com" className="nav-drawer-cta button-text" onClick={closeMenu}>
             Hire Me <span className="arr">&#x2192;</span>
+          </a>
+          <a href="/resume.pdf" download target="_blank" rel="noreferrer" className="nav-drawer-cta btn-outline button-text" onClick={closeMenu}>
+            Download Resume <span className="arr">&#x2192;</span>
           </a>
         </div>
       </div>

@@ -23,12 +23,20 @@
   align-items: end;
 }
 
+/* Grid columns must be allowed to shrink below their min-content,
+   otherwise a long unbreakable email address blows the column wider
+   than the viewport on small screens. */
+.contact-left,
+.contact-right {
+  min-width: 0;
+}
+
+/* No text-wrap: balance here — the headline uses explicit <br> breaks,
+   and balance + forced breaks makes Chromium size the block at
+   max-content, overflowing the container at narrow widths. */
 .contact-hl {
-  font-family: var(--f-hero);
-  font-size: clamp(3.5rem, 8vw, 8rem);
-  line-height: 0.88;
-  letter-spacing: -3px;
-  text-transform: uppercase;
+  font-size: var(--fs-hero-xl);
+  line-height: var(--lh-display);
   margin-bottom: 48px;
 }
 
@@ -37,8 +45,14 @@
 }
 
 .contact-outline {
-  -webkit-text-stroke: 2px rgba(250, 250, 250, 0.4);
+  -webkit-text-stroke: 0.02em rgba(250, 250, 250, 0.6);
   color: transparent;
+}
+
+@supports not (-webkit-text-stroke: 1px black) {
+  .contact-outline {
+    color: var(--white);
+  }
 }
 
 .contact-email-btn {
@@ -46,9 +60,12 @@
   align-items: center;
   gap: 12px;
   font-family: var(--f-hero);
-  font-size: clamp(1rem, 2.5vw, 1.5rem);
-  letter-spacing: 1px;
+  font-weight: var(--fw-bold);
+  font-size: clamp(0.95rem, 2vw, 1.25rem);
+  letter-spacing: var(--tracking-logo);
   text-transform: uppercase;
+  /* Long email wraps instead of forcing the column to overflow */
+  overflow-wrap: anywhere;
   color: var(--orange);
   border-bottom: 2px solid var(--orange);
   padding-bottom: 8px;
@@ -58,6 +75,13 @@
 .contact-email-btn:hover {
   color: var(--white);
   border-color: var(--white);
+}
+
+.contact-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
 }
 
 /* Info grid */
@@ -80,16 +104,17 @@
 
 .ci-label {
   font-family: var(--f-mono);
-  font-size: 0.62rem;
-  letter-spacing: 2px;
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-label);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--muted);
 }
 
 .ci-val {
   font-family: var(--f-body);
-  font-size: 0.95rem;
-  font-weight: 600;
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-semibold);
   color: var(--white);
 }
 
@@ -100,8 +125,9 @@
 
 .cl-link {
   font-family: var(--f-mono);
-  font-size: 0.7rem;
-  letter-spacing: 2px;
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-button);
+  letter-spacing: var(--tracking-button);
   text-transform: uppercase;
   color: var(--muted);
   border-bottom: 1px solid rgba(255, 255, 255, 0.15);
@@ -115,9 +141,13 @@
 }
 
 /* ===================================================================
-   RESPONSIVE — TABLET (max 1024px)
+   RESPONSIVE — TABLET (max 1199px)
+   Two columns below 1200px can't hold the 72px-capped headline
+   (the widest line needs ~510px; a 2-col column only gets 432–489px
+   there), so keep the section stacked until 1200px — the same width
+   the hero switches to its two-column layout.
    =================================================================== */
-@media (max-width: 1024px) {
+@media (max-width: 1199px) {
 
   .contact-layout {
     grid-template-columns: 1fr;
@@ -140,17 +170,21 @@
   }
 
   .contact-hl {
-    font-size: clamp(2.8rem, 12vw, 5rem);
-    letter-spacing: -2px;
+    font-size: clamp(2rem, 10vw, 3.5rem);
     margin-bottom: 32px;
   }
 
   .contact-outline {
-    -webkit-text-stroke: 1.5px rgba(250, 250, 250, 0.4);
+    -webkit-text-stroke-width: 0.03em;
   }
 
   .contact-email-btn {
-    font-size: clamp(0.9rem, 4vw, 1.2rem);
+    font-size: clamp(0.85rem, 3.5vw, 1.05rem);
+  }
+
+  .contact-actions {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .contact-info-grid {
@@ -163,7 +197,7 @@
   }
 
   .ci-val {
-    font-size: 0.88rem;
+    font-size: var(--fs-body-sm);
   }
 
   .contact-links {
@@ -182,8 +216,7 @@
   }
 
   .contact-hl {
-    font-size: clamp(2.4rem, 13vw, 4rem);
-    letter-spacing: -1.5px;
+    font-size: clamp(1.8rem, 11vw, 2.6rem);
   }
 
   .contact-info-grid {

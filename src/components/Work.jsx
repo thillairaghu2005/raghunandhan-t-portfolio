@@ -1,25 +1,29 @@
 import './Timeline.css';
+import useReveal from '../hooks/useReveal';
 
 const workItems = [
   {
-    title: 'Event Management',
-    period: '2024',
-    detail: 'This project centers on developing a responsive and interactive website utilizing modern web technologies such as HTML, CSS, JavaScript. It encompasses both front-end development, UI design, and database integration to manage dynamic content effectively.',
+    title: 'Ultrasonic Structural Health Monitoring (SHM) Dashboard',
+    period: 'REAL-TIME · AI-ASSISTED',
+    detail: 'Visualizes ultrasonic sensor data with waveform analysis, AI-assisted diagnostics, risk assessment, predictive maintenance workflows, and 3D sensor visualization.',
   },
   {
-    title: 'Game Development - Unreal Engine',
-    period: '2025',
-    detail: 'Developed a 3D game using Unreal Engine 5, focusing on gameplay mechanics, level design, and physics-based interactions. Implemented core game logic using Blueprint scripting, including player controls, collision handling, scoring systems, and dynamic obstacles. Designed and optimized multiple levels with efficient asset integration.',
+    title: 'College Placement Management System',
+    period: 'MYSQL · RELATIONAL DATABASE',
+    detail: 'Manages student profiles, company details, job postings, applications, interview scheduling, and placement records with CRUD, joins, views, stored procedures, and triggers.',
   },
 ];
 
-const Work = () => (
-  <section id="work" className="section section--dark">
-    <div className="container">
-      <div className="sec-label light">03 — PROJECTS</div>
+const Work = () => {
+  const { ref, isVisible } = useReveal();
 
-      <div className="exp-layout">
-        <h2 className="exp-title">
+  return (
+    <section id="work" className={`section section--dark${isVisible ? ' is-visible' : ''}`} data-reveal ref={ref}>
+      <div className="container">
+        <div className="sec-label light">03 — PROJECTS</div>
+
+        <div className="exp-layout">
+        <h2 className="exp-title section-title">
           <span className="text-orange">Projects.</span>
         </h2>
 
@@ -30,14 +34,15 @@ const Work = () => (
               <div className="exp-body">
                 <h3 className="exp-role">{w.title}</h3>
                 <span className="exp-period">{w.period}</span>
-                <p className="exp-detail">{w.detail}</p>
+                <p className="exp-detail body-text">{w.detail}</p>
               </div>
             </div>
           ))}
         </div>
+        </div>
       </div>
-    </div>
-  </section>
-);
+    </section>
+  );
+};
 
 export default Work;
