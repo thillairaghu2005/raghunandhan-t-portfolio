@@ -30,6 +30,52 @@
   grid-column: span 7;
 }
 
+.pb-card--side {
+  grid-column: span 5;
+  cursor: default;
+}
+
+.pb-name--sm {
+  font-size: var(--fs-heading-m);
+}
+
+.sem-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 4px 0 8px;
+}
+
+.sem-chip {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--r-sm);
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sem-label {
+  font-family: var(--f-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--tracking-label);
+  color: var(--orange);
+}
+
+.sem-gpa {
+  font-family: var(--f-hero);
+  font-weight: var(--fw-bold);
+  font-size: 1.05rem;
+  color: var(--white);
+}
+
+.sem-session {
+  font-family: var(--f-mono);
+  font-size: 0.62rem;
+  color: var(--muted);
+}
+
 .pb-top {
   display: flex;
   justify-content: space-between;
@@ -103,7 +149,8 @@
     grid-template-columns: 1fr;
   }
 
-  .pb-card--large {
+  .pb-card--large,
+  .pb-card--side {
     grid-column: span 1;
   }
 }
@@ -118,8 +165,13 @@
     gap: 10px;
   }
 
-  .pb-card--large {
+  .pb-card--large,
+  .pb-card--side {
     grid-column: 1;
+  }
+
+  .sem-grid {
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .pb-card {
@@ -143,5 +195,9 @@
 
   .pb-name {
     font-size: clamp(1.25rem, 5.5vw, 1.6rem);
+  }
+
+  .sem-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }

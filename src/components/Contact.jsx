@@ -37,7 +37,7 @@ const Contact = () => {
             </div>
             <div className="ci-block">
               <span className="ci-label">Availability</span>
-              <span className="ci-val">Open to SWE Internships, 2026</span>
+              <span className="ci-val">Open to SWE Roles &amp; Internships, 2027</span>
             </div>
             <div className="ci-block">
               <span className="ci-label">Focus</span>
@@ -45,7 +45,7 @@ const Contact = () => {
             </div>
             <div className="ci-block">
               <span className="ci-label">Stack</span>
-              <span className="ci-val">Java + React + AI basics</span>
+              <span className="ci-val">Java · React · Cloud · AI</span>
             </div>
           </div>
 

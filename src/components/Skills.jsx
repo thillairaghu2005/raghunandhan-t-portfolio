@@ -3,12 +3,20 @@ import useReveal from '../hooks/useReveal';
 
 const skillGroups = [
   {
-    name: 'Technical',
-    items: ['Java', 'Python (basic)', 'C (basic)', 'React', 'Node.js', 'Next.js', 'MySQL', 'Git/GitHub', 'OOP', 'DSA', 'Generative AI basics'],
+    name: 'Languages & Core',
+    items: ['Java', 'Python (basic)', 'C (basic)', 'PHP', 'SQL', 'OOP', 'DSA'],
+  },
+  {
+    name: 'Web & Databases',
+    items: ['React', 'Next.js', 'Node.js', 'HTML', 'CSS', 'JavaScript', 'MySQL', 'Git/GitHub'],
+  },
+  {
+    name: 'Cloud, AI & Domains',
+    items: ['AWS Cloud Essentials', 'Azure AI', 'Generative AI basics', 'IoT Fundamentals', 'Cybersecurity', 'Data Analytics', 'Unreal Engine 5'],
   },
   {
     name: 'Soft Skills',
-    items: ['Problem solving', 'Analytical thinking', 'Communication', 'Team collaboration', 'Time management'],
+    items: ['Problem solving', 'Analytical thinking', 'Technical communication', 'Team collaboration', 'Time management'],
   },
 ];
 

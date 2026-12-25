@@ -25,10 +25,11 @@
 .nav-logo {
   font-family: var(--f-hero);
   font-weight: var(--fw-bold);
-  font-size: var(--fs-heading-m);
+  font-size: clamp(0.95rem, 1.35vw, 1.25rem);
   letter-spacing: var(--tracking-logo);
   color: var(--white);
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .nav-links {
@@ -195,6 +196,28 @@
 }
 
 /* ===================================================================
+   RESPONSIVE — TABLET / COMPACT DESKTOP (max 1120px)
+   =================================================================== */
+@media (max-width: 1120px) {
+
+  .navbar {
+    padding: 18px 28px;
+  }
+
+  .nav-links {
+    gap: 20px;
+  }
+
+  .nav-cta {
+    padding: 8px 16px;
+  }
+
+  .nav-cta.btn-outline {
+    padding: 7px 15px;
+  }
+}
+
+/* ===================================================================
    RESPONSIVE — MOBILE (max 768px)
    =================================================================== */
 @media (max-width: 768px) {
@@ -220,6 +243,6 @@
   }
 
   .nav-logo {
-    font-size: var(--fs-heading-m);
+    font-size: clamp(0.92rem, 4.2vw, 1.12rem);
   }
 }

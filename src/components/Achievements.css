@@ -1,27 +1,240 @@
 /* ===================================================================
-   ACHIEVEMENTS BENTO
+   RECOGNITION — CERTIFICATIONS & ACHIEVEMENTS
    =================================================================== */
-.ach-bento {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 14px;
-}
-
 .recognition-groups {
   display: flex;
   flex-direction: column;
-  gap: 72px;
+  gap: 80px;
+}
+
+.recognition-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
 }
 
 .recognition-heading {
   font-size: var(--fs-hero-l);
   line-height: var(--lh-display);
   text-wrap: balance;
-  margin-bottom: 28px;
 }
 
-.ach-bento--certifications .ach-card {
-  grid-column: span 3;
+.recognition-header .recognition-heading {
+  margin-bottom: 0;
+}
+
+.recognition-group > .recognition-heading {
+  margin-bottom: 32px;
+}
+
+.recognition-count {
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted-dark);
+  padding-bottom: 6px;
+}
+
+/* ── Featured Certifications Grid (3 × 2 on desktop) ─────────── */
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cert-card {
+  background: var(--black-2);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--r-lg);
+  padding: 32px 28px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 236px;
+  transition: border-color 0.3s var(--ease), transform 0.3s var(--ease), background 0.3s var(--ease);
+}
+
+.cert-card:hover {
+  border-color: rgba(255, 68, 0, 0.5);
+  background: #141414;
+  transform: translateY(-4px);
+}
+
+.cert-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.cert-index {
+  font-family: var(--f-mono);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tracking-label);
+  color: var(--orange);
+}
+
+.cert-badge {
+  font-family: var(--f-mono);
+  font-size: 0.62rem;
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+
+.cert-badge--accent {
+  background: rgba(255, 68, 0, 0.14);
+  color: #ff6a33;
+  border: 1px solid rgba(255, 68, 0, 0.32);
+}
+
+.cert-badge--subtle {
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(245, 240, 232, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.cert-title {
+  font-family: var(--f-hero);
+  font-weight: var(--fw-bold);
+  font-size: clamp(1.15rem, 1.6vw, 1.38rem);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-display);
+  line-height: 1.18;
+  color: var(--white);
+  overflow-wrap: break-word;
+  margin-top: 6px;
+  min-height: 2.36em;
+}
+
+.cert-issuer {
+  font-size: var(--fs-body-sm);
+  line-height: 1.5;
+  color: rgba(245, 240, 232, 0.72);
+}
+
+.cert-date {
+  white-space: nowrap;
+}
+
+.cert-dot {
+  margin: 0 4px;
+  color: rgba(245, 240, 232, 0.35);
+}
+
+.cert-footer {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cert-meta {
+  color: rgba(245, 240, 232, 0.52);
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+}
+
+/* ── Additional Credentials Grid (3 × 3 on desktop) ──────────── */
+.cred-strip {
+  margin-top: 32px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(8, 8, 8, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cred-strip-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cred-strip-label {
+  font-family: var(--f-mono);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--muted-dark);
+}
+
+.cred-strip-count {
+  color: var(--muted-dark);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cred-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.cred-card {
+  background: var(--cream-2);
+  border: 1px solid rgba(8, 8, 8, 0.1);
+  border-radius: var(--r-md);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 126px;
+  transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.cred-card:hover {
+  border-color: rgba(255, 68, 0, 0.45);
+  transform: translateY(-2px);
+}
+
+.cred-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.cred-issuer-tag {
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+
+.cred-date {
+  color: var(--muted-dark);
+  white-space: nowrap;
+}
+
+.cred-title {
+  font-family: var(--f-body);
+  font-weight: var(--fw-semibold);
+  font-size: 0.96rem;
+  line-height: 1.32;
+  color: var(--black);
+}
+
+.cred-meta {
+  margin-top: auto;
+  padding-top: 6px;
+  color: var(--muted-dark);
+  overflow-wrap: anywhere;
+}
+
+/* ── Achievements Bento (3 × 1 on desktop) ───────────────────── */
+.ach-bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 14px;
 }
 
 .ach-bento--achievements .ach-card {
@@ -30,47 +243,24 @@
 
 .ach-card {
   border-radius: var(--r-lg);
-  padding: 44px 40px;
+  padding: 36px 32px;
   border: 1px solid rgba(8, 8, 8, 0.1);
   background: var(--cream-2);
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
   transition: border-color 0.3s var(--ease), transform 0.3s var(--ease);
 }
 
 .ach-card:hover {
-  border-color: rgba(255, 68, 0, 0.4);
-  transform: translateY(-5px);
-}
-
-/* Dark cards */
-.ach-card--dark {
-  grid-column: span 3;
-  background: var(--black-2);
-  border-color: rgba(255, 255, 255, 0.05);
-}
-
-.ach-card--dark .ach-roman {
-  color: rgba(255, 68, 0, 0.14);
-}
-
-.ach-card--dark .ach-title {
-  color: var(--white);
-}
-
-.ach-card--dark .ach-desc {
-  color: var(--muted);
-}
-
-.ach-card--dark:hover {
   border-color: rgba(255, 68, 0, 0.45);
+  transform: translateY(-4px);
 }
 
 .ach-roman {
   font-family: var(--f-hero);
   font-weight: var(--fw-black);
-  font-size: clamp(3.5rem, 8vw, 5rem);
+  font-size: clamp(2.8rem, 5vw, 4rem);
   line-height: 1;
   color: var(--orange-dim);
 }
@@ -78,10 +268,12 @@
 .ach-title {
   font-family: var(--f-hero);
   font-weight: var(--fw-bold);
-  font-size: var(--fs-heading-l);
+  font-size: clamp(1.15rem, 1.65vw, 1.4rem);
   text-transform: uppercase;
   letter-spacing: var(--tracking-display);
-  line-height: 1.1;
+  line-height: 1.18;
+  color: var(--black);
+  min-height: 2.36em;
 }
 
 .ach-desc {
@@ -95,18 +287,29 @@
    =================================================================== */
 @media (max-width: 1024px) {
 
-  /* Achievements: 2-col */
+  .cert-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cred-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Avoid an orphaned 9th card at 2 columns */
+  .cred-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
   .ach-bento {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .ach-card--dark {
-    grid-column: span 1;
-  }
-
-  .ach-bento--certifications .ach-card,
   .ach-bento--achievements .ach-card {
     grid-column: span 1;
+  }
+
+  .ach-bento--achievements .ach-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 }
 
@@ -115,31 +318,55 @@
    =================================================================== */
 @media (max-width: 768px) {
 
+  .recognition-groups {
+    gap: 56px;
+  }
+
+  .recognition-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .recognition-count {
+    padding-bottom: 0;
+  }
+
+  .cert-grid,
+  .cred-grid,
   .ach-bento {
     grid-template-columns: 1fr;
     gap: 10px;
   }
 
-  .ach-card--dark,
-  .ach-bento--achievements .ach-card {
+  .cred-card:last-child:nth-child(odd),
+  .ach-bento--achievements .ach-card,
+  .ach-bento--achievements .ach-card:last-child:nth-child(odd) {
     grid-column: 1;
   }
 
+  .cert-card {
+    padding: 26px 24px 22px;
+    min-height: 0;
+  }
+
+  .cert-title,
+  .ach-title {
+    min-height: 0;
+  }
+
+  .cred-card {
+    padding: 18px 20px;
+    min-height: 0;
+  }
+
   .ach-card {
-    padding: 32px 28px;
-    gap: 12px;
+    padding: 28px 24px;
   }
 
   .ach-roman {
-    font-size: clamp(2.5rem, 10vw, 3.5rem);
-  }
-
-  .ach-title {
-    font-size: var(--fs-heading-l);
-  }
-
-  .ach-desc {
-    font-size: var(--fs-body-sm);
+    font-size: clamp(2.4rem, 10vw, 3.2rem);
   }
 }
 
@@ -148,7 +375,23 @@
    =================================================================== */
 @media (max-width: 480px) {
 
+  .cert-card {
+    padding: 24px 20px 20px;
+  }
+
+  .cert-top {
+    flex-wrap: wrap;
+  }
+
+  .cred-card {
+    padding: 16px 18px;
+  }
+
+  .cred-top {
+    flex-wrap: wrap;
+  }
+
   .ach-card {
-    padding: 28px 22px;
+    padding: 24px 20px;
   }
 }

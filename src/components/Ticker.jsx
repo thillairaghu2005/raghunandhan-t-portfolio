@@ -2,9 +2,9 @@ import './Ticker.css';
 
 const Ticker = () => {
   const items = [
-    'Java', 'Python', 'C', 'React', 'Node.js',
-    'Next.js', 'MySQL', 'Git/GitHub', 'OOP', 'DSA',
-    'Generative AI', 'Problem Solving'
+    'Java', 'Python', 'C', 'PHP', 'SQL', 'React', 'Node.js',
+    'Next.js', 'MySQL', 'AWS', 'Azure AI', 'IoT', 'Cybersecurity',
+    'Unreal Engine 5', 'Git/GitHub', 'DSA', 'Generative AI'
   ];
   const doubled = [...items, ...items];
 

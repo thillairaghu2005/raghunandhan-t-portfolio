@@ -4,13 +4,18 @@ import useReveal from '../hooks/useReveal';
 const workItems = [
   {
     title: 'Ultrasonic Structural Health Monitoring (SHM) Dashboard',
-    period: 'REAL-TIME · AI-ASSISTED',
-    detail: 'Visualizes ultrasonic sensor data with waveform analysis, AI-assisted diagnostics, risk assessment, predictive maintenance workflows, and 3D sensor visualization.',
+    period: 'ICISESSC-2026 PAPER · IOT · AI-ASSISTED',
+    detail: 'Non-destructive concrete crack detection concept and dashboard pairing ultrasonic sensors, IoT over optical fiber, edge DAQ (Arduino/ESP32/Raspberry Pi), and ML/DL models (SVM, Random Forest, CNN) with waveform analysis, anomaly detection, and predictive maintenance workflows. Basis for the paper presented at ICISESSC-2026.',
   },
   {
     title: 'College Placement Management System',
     period: 'MYSQL · RELATIONAL DATABASE',
-    detail: 'Manages student profiles, company details, job postings, applications, interview scheduling, and placement records with CRUD, joins, views, stored procedures, and triggers.',
+    detail: 'Manages student profiles, company details, job postings, applications, interview scheduling, and placement records with normalized tables, CRUD operations, joins, views, stored procedures, and triggers.',
+  },
+  {
+    title: 'Event Management System',
+    period: 'HTML · CSS · JS · PHP · MYSQL',
+    detail: 'Full-stack web application built during the CodeBind Technologies internship (Dec 2024) for managing event workflows using HTML, CSS, JavaScript, PHP, and MySQL.',
   },
 ];
 
