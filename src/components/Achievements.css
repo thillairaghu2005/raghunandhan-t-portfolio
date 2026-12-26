@@ -53,13 +53,15 @@
   flex-direction: column;
   gap: 14px;
   min-height: 236px;
-  transition: border-color 0.3s var(--ease), transform 0.3s var(--ease), background 0.3s var(--ease);
+  transition: border-color var(--t-med) var(--ease), transform var(--t-med) var(--ease), background var(--t-med) var(--ease);
 }
 
-.cert-card:hover {
-  border-color: rgba(255, 68, 0, 0.5);
-  background: #141414;
-  transform: translateY(-4px);
+@media (hover: hover) and (pointer: fine) {
+  .cert-card:hover {
+    border-color: rgba(255, 68, 0, 0.5);
+    background: #141414;
+    transform: translateY(-4px);
+  }
 }
 
 .cert-top {
@@ -79,7 +81,7 @@
 
 .cert-badge {
   font-family: var(--f-mono);
-  font-size: 0.62rem;
+  font-size: 0.64rem;
   font-weight: var(--fw-medium);
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -89,15 +91,15 @@
 }
 
 .cert-badge--accent {
-  background: rgba(255, 68, 0, 0.14);
-  color: #ff6a33;
-  border: 1px solid rgba(255, 68, 0, 0.32);
+  background: rgba(255, 68, 0, 0.16);
+  color: #ff7a47;
+  border: 1px solid rgba(255, 68, 0, 0.36);
 }
 
 .cert-badge--subtle {
-  background: rgba(255, 255, 255, 0.06);
-  color: rgba(245, 240, 232, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.07);
+  color: rgba(245, 240, 232, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .cert-title {
@@ -116,7 +118,7 @@
 .cert-issuer {
   font-size: var(--fs-body-sm);
   line-height: 1.5;
-  color: rgba(245, 240, 232, 0.72);
+  color: rgba(245, 240, 232, 0.76);
 }
 
 .cert-date {
@@ -125,7 +127,7 @@
 
 .cert-dot {
   margin: 0 4px;
-  color: rgba(245, 240, 232, 0.35);
+  color: rgba(245, 240, 232, 0.38);
 }
 
 .cert-footer {
@@ -135,7 +137,7 @@
 }
 
 .cert-meta {
-  color: rgba(245, 240, 232, 0.52);
+  color: rgba(245, 240, 232, 0.58);
   letter-spacing: 0.04em;
   overflow-wrap: anywhere;
 }
@@ -188,12 +190,14 @@
   flex-direction: column;
   gap: 8px;
   min-height: 126px;
-  transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
+  transition: border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
 }
 
-.cred-card:hover {
-  border-color: rgba(255, 68, 0, 0.45);
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .cred-card:hover {
+    border-color: rgba(201, 52, 0, 0.5);
+    transform: translateY(-2px);
+  }
 }
 
 .cred-top {
@@ -207,7 +211,7 @@
   font-weight: var(--fw-medium);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--orange);
+  color: var(--orange-text-light);
 }
 
 .cred-date {
@@ -249,12 +253,14 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  transition: border-color 0.3s var(--ease), transform 0.3s var(--ease);
+  transition: border-color var(--t-med) var(--ease), transform var(--t-med) var(--ease);
 }
 
-.ach-card:hover {
-  border-color: rgba(255, 68, 0, 0.45);
-  transform: translateY(-4px);
+@media (hover: hover) and (pointer: fine) {
+  .ach-card:hover {
+    border-color: rgba(201, 52, 0, 0.5);
+    transform: translateY(-4px);
+  }
 }
 
 .ach-roman {
@@ -282,20 +288,12 @@
   color: var(--muted-dark);
 }
 
-/* ===================================================================
-   RESPONSIVE — TABLET (max 1024px)
-   =================================================================== */
 @media (max-width: 1024px) {
-
-  .cert-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
+  .cert-grid,
   .cred-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  /* Avoid an orphaned 9th card at 2 columns */
   .cred-card:last-child:nth-child(odd) {
     grid-column: 1 / -1;
   }
@@ -313,11 +311,7 @@
   }
 }
 
-/* ===================================================================
-   RESPONSIVE — MOBILE (max 768px)
-   =================================================================== */
 @media (max-width: 768px) {
-
   .recognition-groups {
     gap: 56px;
   }
@@ -370,25 +364,18 @@
   }
 }
 
-/* ===================================================================
-   RESPONSIVE — SMALL MOBILE (max 480px)
-   =================================================================== */
 @media (max-width: 480px) {
-
   .cert-card {
     padding: 24px 20px 20px;
   }
 
-  .cert-top {
+  .cert-top,
+  .cred-top {
     flex-wrap: wrap;
   }
 
   .cred-card {
     padding: 16px 18px;
-  }
-
-  .cred-top {
-    flex-wrap: wrap;
   }
 
   .ach-card {

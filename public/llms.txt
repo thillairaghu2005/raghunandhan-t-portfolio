@@ -1,0 +1,32 @@
+# Raghunandhan T — Software Engineer Portfolio
+
+> Computer Science Engineering student (Panimalar Engineering College, 2023–2027) in Chennai, India. Builds full-stack web applications, Java/MySQL systems, and IoT-assisted prototypes. Semesters 1–7 cleared with zero arrears.
+
+## Key Links
+- Portfolio: https://raghunandhan-t-portfolio.vercel.app/
+- Resume (PDF): https://raghunandhan-t-portfolio.vercel.app/resume.pdf
+- GitHub: https://github.com/thillairaghu2005
+- LinkedIn: https://linkedin.com/in/raghunandhan-t-aaa678356
+- Email: raghunandhanthillai0@gmail.com
+
+## Education
+- B.E. Computer Science and Engineering — Panimalar Engineering College (Autonomous, Affiliated to Anna University), Chennai (2023–2027). CGPA: 7.2 / 10 (provisional sheets S1–S7 cleared, zero arrears).
+
+## Experience
+- Monolith Technologies Pvt. Ltd. — Game Development Intern (Jun–Sep 2025, Chennai): Unreal Engine 5 gameplay mechanics and level design.
+- Microsoft / Edunet Foundation / AICTE — AI Azure Intern (May–Jun 2025, Virtual, 4 weeks): AI/ML/DL, Generative AI on Azure, Azure Custom Vision.
+- CodeBind Technologies — Web Development Intern & Inplant Trainee (Dec 2024, Chennai): HTML, CSS, JavaScript, PHP, MySQL Event Management System.
+
+## Projects & Research
+- Ultrasonic Structural Health Monitoring (SHM) Dashboard — IoT and AI-assisted concrete crack detection concept; basis for the paper "Crack Detection in Concrete Structures Using Ultrasonic Sensors" presented at ICISESSC-2026 (IILM University, Greater Noida; technically co-sponsored by IEEE UP Section, Apr 2026). Live: https://shm-dashboard-one.vercel.app/ | Repo: https://github.com/thillairaghu2005/shm-dashboard
+- College Placement Management System — Normalized MySQL database with joins, views, stored procedures, and triggers.
+- Event Management System — Full-stack HTML, CSS, JavaScript, PHP, and MySQL web app built during CodeBind Technologies internship. Live: https://event-management-sage-kappa.vercel.app/ | Repo: https://github.com/thillairaghu2005/event-management
+
+## Core Certifications
+- Software Programmer – Java (Gold, 96%) — FutureSkills Prime / NASSCOM (Apr 2026)
+- Cybersecurity Analysis & Design (Gold, 88.25%) — FutureSkills Prime / NASSCOM (Jun 2024)
+- Oracle Cloud Infrastructure 2023 AI Certified Foundations Associate — Oracle University (Jul 2024)
+- NPTEL Elite – Introduction to Internet of Things (60%, 4 credits) — IIT Kharagpur (Jan–Apr 2026)
+- NPTEL Elite – Technical Communication for Engineers (63%, 2 credits) — IIT Roorkee (Jul–Aug 2026)
+- AWS Cloud Practitioner Essentials — AWS Training & Certification (Oct 2026)
+- HackerRank Java (Basic) & SQL (Basic) Certifications (Dec 2026)

@@ -1,24 +1,23 @@
+import { TICKER_ITEMS } from '../data/portfolio';
 import './Ticker.css';
 
-const Ticker = () => {
-  const items = [
-    'Java', 'Python', 'C', 'PHP', 'SQL', 'React', 'Node.js',
-    'Next.js', 'MySQL', 'AWS', 'Azure AI', 'IoT', 'Cybersecurity',
-    'Unreal Engine 5', 'Git/GitHub', 'DSA', 'Generative AI'
-  ];
-  const doubled = [...items, ...items];
-
-  return (
-    <div className="ticker">
-      <div className="ticker-track">
-        {doubled.map((item, i) => (
-          <span key={i} className="ticker-item">
-            {item}<span className="ticker-sep">&#x2014;</span>
-          </span>
-        ))}
-      </div>
+const Ticker = () => (
+  <div className="ticker" aria-label="Core technologies and disciplines">
+    <div className="ticker-track">
+      {TICKER_ITEMS.map((item) => (
+        <span key={item} className="ticker-item">
+          {item}
+          <span className="ticker-sep" aria-hidden="true">&#x2014;</span>
+        </span>
+      ))}
+      {TICKER_ITEMS.map((item) => (
+        <span key={`${item}-dup`} className="ticker-item" aria-hidden="true">
+          {item}
+          <span className="ticker-sep">&#x2014;</span>
+        </span>
+      ))}
     </div>
-  );
-};
+  </div>
+);
 
 export default Ticker;

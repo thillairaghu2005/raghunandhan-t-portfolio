@@ -8,11 +8,10 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 140px 56px 100px;
+  padding: 136px 56px 96px;
   overflow: hidden;
 }
 
-/* Background grid lines */
 .hero-bg-grid {
   position: absolute;
   inset: 0;
@@ -23,7 +22,6 @@
   pointer-events: none;
 }
 
-/* Radial glow */
 .hero-glow {
   position: absolute;
   top: 20%;
@@ -36,20 +34,16 @@
 }
 
 @keyframes pulseGlow {
-
-  0%,
-  100% {
+  0%, 100% {
     opacity: 0.8;
     transform: scale(1);
   }
-
   50% {
     opacity: 0.4;
-    transform: scale(1.1);
+    transform: scale(1.08);
   }
 }
 
-/* Headline */
 .hero-body {
   position: relative;
   display: flex;
@@ -60,13 +54,9 @@
 
 .hero-left {
   flex: 1;
-  min-width: 0; /* allow the title to shrink instead of forcing overflow */
+  min-width: 0;
 }
 
-/* ─── Hero title system ─────────────────────────────────────────────
-   Scale, tracking and line-height live in the --fs-hero-xxl /
-   --tracking-hero / --lh-hero tokens (index.css) and adapt at the
-   mobile → tablet → desktop breakpoints. No fixed vw anywhere.      */
 .hero-title {
   position: relative;
   z-index: 1;
@@ -81,7 +71,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-bottom: 64px;
+  margin-bottom: 52px;
 }
 
 .hero-line {
@@ -93,7 +83,6 @@
   padding-left: 0.5em;
 }
 
-/* Outline word: crisp scaled stroke + graceful fallback */
 .hero-outline {
   -webkit-text-stroke: var(--stroke-width-hero) rgba(250, 250, 250, 0.9);
   color: transparent;
@@ -109,7 +98,6 @@
   color: var(--white);
 }
 
-/* Orange accent stays on the same baseline/height as its row */
 .hero-accent {
   color: var(--orange);
 }
@@ -117,60 +105,97 @@
 .hero-meta {
   display: flex;
   flex-direction: column;
-  gap: 32px;
-  max-width: 500px;
+  gap: 24px;
+  max-width: 660px;
 }
 
 .hero-desc {
   font-size: var(--fs-body-lg);
+  line-height: 1.72;
   color: var(--muted);
+  text-align: justify;
+  text-align-last: left;
+  text-justify: inter-word;
+  hyphens: none;
 }
 
 .hero-actions {
   display: flex;
-  gap: 16px;
+  gap: 14px;
   align-items: center;
   flex-wrap: wrap;
 }
 
-/* Buttons (typography via .button-text role) */
 .btn-primary,
 .btn-outline {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-height: 44px;
   gap: 10px;
-  padding: 13px 30px;
+  padding: 12px 28px;
   border-radius: 3px;
-  transition: background 0.25s var(--ease), color 0.25s, border-color 0.25s;
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease-press);
 }
 
 .btn-primary {
-  background: var(--orange);
+  background: var(--orange-btn);
   color: var(--white);
   border: none;
   cursor: pointer;
 }
 
-.btn-primary:hover {
-  background: var(--white);
-  color: var(--black);
+.btn-primary:active,
+.btn-outline:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    background: var(--white);
+    color: var(--black);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--orange);
+    color: var(--orange);
+  }
 }
 
 .btn-outline {
-  border: 1px solid rgba(250, 250, 250, 0.25);
-  color: var(--muted);
+  border: 1px solid rgba(250, 250, 250, 0.28);
+  color: rgba(245, 240, 232, 0.85);
 }
 
-.btn-outline:hover {
-  border-color: var(--orange);
-  color: var(--orange);
+.hero-profiles {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+}
+
+.hero-profile-link {
+  letter-spacing: var(--tracking-button);
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid rgba(245, 240, 232, 0.22);
+  padding: 4px 0;
+  transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-profile-link:hover {
+    color: var(--orange);
+    border-color: var(--orange);
+  }
 }
 
 /* ─── HERO BENTO ─────────────────────────────────────────────────── */
 .hero-bento {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-template-rows: auto auto auto;
+  grid-template-rows: auto auto;
   gap: 12px;
   width: clamp(240px, 30vw, 440px);
   flex-shrink: 0;
@@ -178,14 +203,16 @@
 
 .hb-card {
   background: var(--black-2);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: var(--r-md);
   overflow: hidden;
-  transition: border-color 0.3s var(--ease);
+  transition: border-color var(--t-med) var(--ease);
 }
 
-.hb-card:hover {
-  border-color: rgba(255, 68, 0, 0.4);
+@media (hover: hover) and (pointer: fine) {
+  .hb-card:hover {
+    border-color: rgba(255, 68, 0, 0.45);
+  }
 }
 
 .hb-card--img {
@@ -208,12 +235,11 @@
   bottom: 0;
   left: 0;
   right: 0;
-  background: var(--orange);
-  backdrop-filter: blur(4px);
+  background: var(--orange-btn);
   font-weight: var(--fw-medium);
   letter-spacing: var(--tracking-label);
   text-align: center;
-  padding: 8px;
+  padding: 9px 10px;
   color: var(--white);
   text-transform: uppercase;
 }
@@ -223,43 +249,43 @@
   padding: 14px 20px;
   display: flex;
   align-items: center;
-  background: rgba(255, 68, 0, 0.07);
-  border-color: rgba(255, 68, 0, 0.2);
+  justify-content: center;
+  background: rgba(255, 68, 0, 0.08);
+  border-color: rgba(255, 68, 0, 0.25);
 }
 
 .hb-tag-line {
   font-weight: var(--fw-medium);
   letter-spacing: var(--tracking-label);
-  color: var(--orange);
+  color: #ff7038;
   text-transform: uppercase;
+  text-align: center;
 }
 
 /* Scroll hint */
 .hero-scroll-hint {
   position: absolute;
-  left: 56px;
-  bottom: 44px;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .scroll-bar {
   width: 1px;
-  height: 70px;
+  height: 28px;
   background: linear-gradient(to bottom, var(--orange), transparent);
   animation: scrollPulse 2s ease-in-out infinite;
 }
 
 @keyframes scrollPulse {
-
-  0%,
-  100% {
+  0%, 100% {
     opacity: 1;
     transform: scaleY(1);
   }
-
   50% {
     opacity: 0.3;
     transform: scaleY(0.5);
@@ -269,15 +295,9 @@
 .hero-scroll-hint span {
   letter-spacing: var(--tracking-label);
   color: var(--muted);
-  writing-mode: vertical-rl;
 }
 
-/* ===================================================================
-   RESPONSIVE — TABLET (769–1200px): stack title over bento so the
-   widest line (EXPERIENCE) never collides with the bento column.
-   =================================================================== */
 @media (min-width: 769px) and (max-width: 1200px) {
-
   .hero {
     justify-content: flex-start;
     padding: 120px 40px 90px;
@@ -309,25 +329,21 @@
   }
 }
 
-/* ===================================================================
-   RESPONSIVE — MOBILE (max 768px)
-   =================================================================== */
 @media (max-width: 768px) {
-
   .hero {
-    justify-content: flex-start; /* never clip the top when content > viewport */
-    padding: 110px 20px 90px;
+    justify-content: flex-start;
+    padding: 110px 20px 84px;
     min-height: 100svh;
   }
 
   .hero-body {
     flex-direction: column;
-    gap: 40px;
+    gap: 36px;
   }
 
   .hero-title {
     gap: 6px;
-    margin-bottom: 32px;
+    margin-bottom: 28px;
   }
 
   .hero-line--indent {
@@ -339,17 +355,16 @@
   }
 
   .hero-meta {
-    gap: 24px;
+    gap: 20px;
     max-width: 100%;
   }
 
   .hero-desc {
     font-size: var(--fs-body-sm);
+    text-align: left;
   }
 
   .hero-actions {
-    flex-direction: row;
-    flex-wrap: wrap;
     gap: 12px;
   }
 
@@ -358,39 +373,27 @@
     padding: 11px 22px;
   }
 
-  /* Hero bento: full width, rearranged */
   .hero-bento {
     width: 100%;
-    grid-template-columns: 1fr 1fr;
     gap: 10px;
   }
 
-  /* Image card: portrait but shorter on mobile */
   .hb-card--img {
     aspect-ratio: 4 / 3;
   }
 
-  /* Scroll hint: hide on mobile to avoid overflow */
   .hero-scroll-hint {
     display: none;
   }
 }
 
-/* ===================================================================
-   RESPONSIVE — SMALL MOBILE (max 480px)
-   =================================================================== */
 @media (max-width: 480px) {
-
   .hero {
-    padding: 100px 16px 80px;
+    padding: 100px 16px 76px;
   }
 
   .hero-line--indent {
     padding-left: 0.4em;
-  }
-
-  .hero-bento {
-    grid-template-columns: 1fr 1fr;
   }
 
   .hb-card--img {
@@ -401,7 +404,6 @@
     display: none;
   }
 
-  /* Buttons */
   .hero-actions {
     gap: 10px;
   }

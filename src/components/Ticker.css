@@ -2,7 +2,7 @@
    TICKER
    =================================================================== */
 .ticker {
-  background: var(--orange);
+  background: var(--orange-btn);
   overflow: hidden;
   padding: 14px 0;
   border-top: 1px solid rgba(0, 0, 0, 0.15);
@@ -12,7 +12,13 @@
 .ticker-track {
   display: flex;
   width: max-content;
-  animation: tickerScroll 22s linear infinite;
+  animation: tickerScroll 26s linear infinite;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ticker:hover .ticker-track {
+    animation-play-state: paused;
+  }
 }
 
 .ticker-item {
@@ -29,25 +35,14 @@
 
 .ticker-sep {
   margin-left: 14px;
-  opacity: 0.5;
+  opacity: 0.55;
 }
 
 @keyframes tickerScroll {
   from {
     transform: translateX(0);
   }
-
   to {
     transform: translateX(-50%);
-  }
-}
-
-/* ===================================================================
-   RESPONSIVE — MOBILE (max 768px)
-   =================================================================== */
-@media (max-width: 768px) {
-
-  .ticker-item {
-    font-size: var(--fs-body-sm);
   }
 }

@@ -1,5 +1,5 @@
 /* ===================================================================
-   TIMELINE (shared by Work + Experience sections)
+   EXPERIENCE TIMELINE
    =================================================================== */
 .exp-layout {
   display: grid;
@@ -14,29 +14,39 @@
   text-wrap: balance;
   color: var(--white);
   position: sticky;
-  top: 120px;
+  top: 112px;
 }
 
 .exp-list {
   display: flex;
   flex-direction: column;
-  gap: 0;
 }
 
 .exp-item {
   display: flex;
   gap: 32px;
-  padding: 44px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  transition: padding-left 0.3s var(--ease);
+  padding: 40px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform var(--t-med) var(--ease);
+}
+
+.exp-item:first-child {
+  padding-top: 0;
 }
 
 .exp-item:last-child {
   border-bottom: none;
+  padding-bottom: 0;
 }
 
-.exp-item:hover {
-  padding-left: 12px;
+@media (hover: hover) and (pointer: fine) {
+  .exp-item:hover {
+    transform: translateX(8px);
+  }
+
+  .exp-item:hover .exp-role {
+    color: var(--orange);
+  }
 }
 
 .exp-num {
@@ -45,49 +55,63 @@
   letter-spacing: var(--tracking-label);
   color: var(--orange);
   min-width: 28px;
-  padding-top: 6px;
+  padding-top: 4px;
 }
 
 .exp-body {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-}
-
-.exp-role {
-  font-family: var(--f-hero);
-  font-weight: var(--fw-bold);
-  font-size: var(--fs-heading-l);
-  text-transform: uppercase;
-  color: var(--white);
-  line-height: 1.1;
-  letter-spacing: var(--tracking-display);
-  transition: color 0.25s;
-}
-
-.exp-item:hover .exp-role {
-  color: var(--orange);
+  gap: 8px;
 }
 
 .exp-period {
   font-family: var(--f-mono);
   font-size: var(--fs-label);
   letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
   color: var(--muted);
+}
+
+.exp-role {
+  font-family: var(--f-hero);
+  font-weight: var(--fw-bold);
+  font-size: clamp(1.25rem, 2.2vw, 1.85rem);
+  text-transform: uppercase;
+  color: var(--white);
+  line-height: 1.12;
+  letter-spacing: var(--tracking-display);
+  transition: color var(--t-fast) var(--ease);
+}
+
+.exp-subtitle {
+  font-family: var(--f-body);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-body-sm);
+  color: rgba(250, 250, 250, 0.85);
 }
 
 .exp-detail {
   font-size: var(--fs-body-sm);
   color: var(--muted);
-  max-width: 500px;
+  max-width: 62ch;
 }
 
-/* ===================================================================
-   RESPONSIVE — TABLET (max 1024px)
-   =================================================================== */
-@media (max-width: 1024px) {
+.exp-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
 
-  /* Experience: stack title + list */
+.exp-tag {
+  color: rgba(245, 240, 232, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 100px;
+  padding: 4px 12px;
+}
+
+@media (max-width: 1024px) {
   .exp-layout {
     grid-template-columns: 1fr;
     gap: 40px;
@@ -95,40 +119,18 @@
 
   .exp-title {
     position: static;
-    margin-bottom: 8px;
   }
 }
 
-/* ===================================================================
-   RESPONSIVE — MOBILE (max 768px)
-   =================================================================== */
 @media (max-width: 768px) {
-
   .exp-layout {
-    grid-template-columns: 1fr;
     gap: 32px;
-  }
-
-  .exp-title {
-    position: static;
-    font-size: var(--fs-hero-l);
-    margin-bottom: 8px;
   }
 
   .exp-item {
     padding: 30px 0;
-    gap: 20px;
     flex-direction: column;
     gap: 10px;
-  }
-
-  /* Remove hover indent on mobile (touch) */
-  .exp-item:hover {
-    padding-left: 0;
-  }
-
-  .exp-role {
-    font-size: var(--fs-heading-l);
   }
 
   .exp-num {

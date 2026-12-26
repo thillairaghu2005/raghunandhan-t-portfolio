@@ -10,45 +10,93 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px 56px;
+  gap: 20px;
+  padding: 18px 56px;
   background: transparent;
-  transition: background 0.4s var(--ease), backdrop-filter 0.4s var(--ease), border-bottom 0.4s;
+  transition: background var(--t-med) var(--ease), border-color var(--t-med) var(--ease);
+  border-bottom: 1px solid transparent;
 }
 
 .navbar--scrolled {
-  background: rgba(8, 8, 8, 0.85);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(8, 8, 8, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.nav-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--orange);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
 }
 
 .nav-logo {
   font-family: var(--f-hero);
   font-weight: var(--fw-bold);
-  font-size: clamp(0.95rem, 1.35vw, 1.25rem);
+  font-size: clamp(0.95rem, 1.3vw, 1.2rem);
   letter-spacing: var(--tracking-logo);
   color: var(--white);
   text-transform: uppercase;
   white-space: nowrap;
+  padding: 6px 0;
+  transition: color var(--t-fast) var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-logo:hover {
+    color: var(--orange);
+  }
 }
 
 .nav-links {
   display: flex;
-  gap: 36px;
+  align-items: center;
+  gap: 28px;
 }
 
 .nav-links a {
+  position: relative;
   font-family: var(--f-body);
   font-weight: var(--fw-medium);
   font-size: var(--fs-button);
   letter-spacing: var(--tracking-button);
   text-transform: uppercase;
-  color: rgba(250, 250, 250, 0.6);
-  transition: color 0.2s;
+  color: rgba(250, 250, 250, 0.68);
+  padding: 8px 0;
+  transition: color var(--t-fast) var(--ease);
 }
 
-.nav-links a:hover {
-  color: var(--orange);
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 1.5px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--t-med) var(--ease);
+}
+
+.nav-links a.is-active {
+  color: var(--white);
+}
+
+.nav-links a.is-active::after {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-links a:hover {
+    color: var(--orange);
+  }
 }
 
 .nav-actions {
@@ -58,28 +106,41 @@
 }
 
 .nav-cta {
-  background: var(--orange);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  background: var(--orange-btn);
   color: var(--white);
-  padding: 9px 22px;
-  border-radius: 2px;
-  transition: background 0.2s;
+  padding: 9px 20px;
+  border-radius: 3px;
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease-press), border-color var(--t-fast) var(--ease);
 }
 
-.nav-cta:hover {
-  background: var(--white);
-  color: var(--black);
+.nav-cta:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-cta:hover {
+    background: var(--white);
+    color: var(--black);
+  }
 }
 
 .nav-cta.btn-outline {
   background: transparent;
-  border: 1px solid rgba(250, 250, 250, 0.25);
-  padding: 8px 21px;
+  border: 1px solid rgba(250, 250, 250, 0.28);
+  color: rgba(250, 250, 250, 0.85);
+  padding: 8px 18px;
 }
 
-.nav-cta.btn-outline:hover {
-  background: transparent;
-  border-color: var(--orange);
-  color: var(--orange);
+@media (hover: hover) and (pointer: fine) {
+  .nav-cta.btn-outline:hover {
+    background: transparent;
+    border-color: var(--orange);
+    color: var(--orange);
+  }
 }
 
 /* Hamburger (mobile only) */
@@ -88,18 +149,24 @@
   flex-direction: column;
   justify-content: center;
   gap: 5px;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   padding: 11px;
   background: none;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 6px;
   cursor: pointer;
-  transition: border-color 0.2s;
+  transition: border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease-press);
 }
 
-.nav-burger:hover {
-  border-color: var(--orange);
+.nav-burger:active {
+  transform: scale(0.95);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-burger:hover {
+    border-color: var(--orange);
+  }
 }
 
 .nav-burger span {
@@ -107,7 +174,7 @@
   width: 100%;
   height: 2px;
   background: var(--white);
-  transition: transform 0.3s var(--ease), opacity 0.2s;
+  transition: transform var(--t-med) var(--ease), opacity var(--t-fast) var(--ease);
 }
 
 .nav-burger.is-open span:nth-child(1) {
@@ -122,8 +189,7 @@
   transform: translateY(-7px) rotate(-45deg);
 }
 
-/* Mobile drawer menu — sibling of <nav>, below the navbar (z 200)
-   but above page content */
+/* Mobile drawer menu — sibling of <nav>, below navbar (z 200) */
 .nav-drawer {
   position: fixed;
   inset: 0;
@@ -136,104 +202,108 @@
   -webkit-backdrop-filter: blur(20px);
   opacity: 0;
   visibility: hidden;
-  transform: translateY(-16px);
-  transition: opacity 0.35s var(--ease), transform 0.35s var(--ease), visibility 0s linear 0.35s;
+  transform: translateY(-14px);
+  transition: opacity 280ms var(--ease), transform 280ms var(--ease), visibility 0s linear 280ms;
 }
 
 .nav-drawer.is-open {
   opacity: 1;
   visibility: visible;
   transform: none;
-  transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+  transition: opacity 280ms var(--ease), transform 280ms var(--ease);
 }
 
 .nav-drawer-links {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 26px;
+  gap: 20px;
 }
 
 .nav-drawer-links a {
   font-family: var(--f-hero);
   font-weight: var(--fw-bold);
-  font-size: clamp(1.9rem, 8vw, 2.2rem);
+  font-size: clamp(1.65rem, 7vw, 2.1rem);
   letter-spacing: var(--tracking-logo);
   text-transform: uppercase;
   color: var(--white);
-  transition: color 0.2s;
+  padding: 4px 12px;
+  transition: color var(--t-fast) var(--ease);
 }
 
-.nav-drawer-links a:hover {
-  color: var(--orange);
+@media (hover: hover) and (pointer: fine) {
+  .nav-drawer-links a:hover {
+    color: var(--orange);
+  }
 }
 
 .nav-drawer-links .nav-drawer-cta {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background: var(--orange);
+  min-height: 44px;
+  background: var(--orange-btn);
   color: var(--white);
   padding: 13px 30px;
   border-radius: 3px;
-  margin-top: 10px;
+  margin-top: 8px;
 }
 
-.nav-drawer-links .nav-drawer-cta:hover {
-  background: var(--white);
-  color: var(--black);
+@media (hover: hover) and (pointer: fine) {
+  .nav-drawer-links .nav-drawer-cta:hover {
+    background: var(--white);
+    color: var(--black);
+  }
 }
 
 .nav-drawer-links .nav-drawer-cta.btn-outline {
   background: transparent;
-  border: 1px solid rgba(250, 250, 250, 0.25);
+  border: 1px solid rgba(250, 250, 250, 0.28);
+  margin-top: 0;
 }
 
-.nav-drawer-links .nav-drawer-cta.btn-outline:hover {
-  background: transparent;
-  border-color: var(--orange);
-  color: var(--orange);
+@media (hover: hover) and (pointer: fine) {
+  .nav-drawer-links .nav-drawer-cta.btn-outline:hover {
+    background: transparent;
+    border-color: var(--orange);
+    color: var(--orange);
+  }
 }
 
 /* ===================================================================
-   RESPONSIVE — TABLET / COMPACT DESKTOP (max 1120px)
+   RESPONSIVE — TABLET / COMPACT DESKTOP (max 1180px)
    =================================================================== */
-@media (max-width: 1120px) {
+@media (max-width: 1180px) {
 
   .navbar {
-    padding: 18px 28px;
+    padding: 16px 28px;
   }
 
   .nav-links {
-    gap: 20px;
+    gap: 18px;
   }
 
   .nav-cta {
-    padding: 8px 16px;
+    padding: 8px 14px;
   }
 
   .nav-cta.btn-outline {
-    padding: 7px 15px;
+    padding: 7px 13px;
   }
 }
 
 /* ===================================================================
-   RESPONSIVE — MOBILE (max 768px)
+   RESPONSIVE — MOBILE (max 900px)
+   Switch to drawer slightly earlier so full brand mark + 6 nav links
+   never crowd or wrap on narrow landscape tablets.
    =================================================================== */
-@media (max-width: 768px) {
+@media (max-width: 900px) {
 
   .navbar {
-    padding: 16px 20px;
+    padding: 14px 20px;
   }
 
-  .nav-links {
-    display: none;
-  }
-
-  .nav-cta {
-    display: none;
-  }
-
+  .nav-links,
   .nav-actions {
     display: none;
   }

@@ -1,15 +1,19 @@
+import { SITE } from '../data/portfolio';
 import './Footer.css';
 
 const Footer = () => (
   <footer className="footer">
     <div className="footer-inner">
-      <span className="footer-logo">RAGHUNANDHAN T<span className="logo-dot">.</span></span>
-      <span className="footer-copy">Designed and engineered with intent. 2026.</span>
-      <div className="footer-links">
-        <a href="https://github.com/thillairaghu2005" target="_blank" rel="noreferrer">GitHub</a>
-        <a href="https://linkedin.com/in/raghunandhan-t-aaa678356" target="_blank" rel="noreferrer">LinkedIn</a>
-        <a href="mailto:raghunandhanthillai0@gmail.com">Email</a>
-      </div>
+      <a href="#hero" className="footer-logo">
+        {SITE.brandMark}
+        <span className="logo-dot" aria-hidden="true">.</span>
+      </a>
+      <span className="footer-copy">Built with React &amp; Vite &middot; 2026</span>
+      <nav className="footer-links" aria-label="Footer">
+        <a href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href={`mailto:${SITE.email}`}>Email</a>
+      </nav>
     </div>
   </footer>
 );

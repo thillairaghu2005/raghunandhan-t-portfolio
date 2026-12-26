@@ -1,17 +1,16 @@
 import { useEffect, useState } from 'react';
+import { SITE } from '../data/portfolio';
 import './Hero.css';
 
 const Hero = () => {
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth <= 768);
-    };
-
-    handleResize(); // run once on mount
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    const mq = window.matchMedia('(max-width: 768px)');
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
   }, []);
 
   return (
@@ -38,21 +37,40 @@ const Hero = () => {
 
           <div className="hero-meta">
             <p className="hero-desc body-text">
-              Computer Science Engineering student building practical<br />
-              software with Java, React, and AI fundamentals.
+              I&rsquo;m a final-year Computer Science Engineering student with a strong interest in
+              software development, emerging technologies, and practical problem-solving. I enjoy
+              turning ideas into reliable solutions through continuous learning and hands-on
+              engineering, with an adaptable mindset and attention to detail focused on building
+              dependable digital experiences.
             </p>
             <div className="hero-actions">
-              <a href="#experience" className="btn-primary button-text">
-                View Experience <span className="arr">&#x2192;</span>
+              <a href="#work" className="btn-primary button-text">
+                Explore My Work <span className="arr" aria-hidden="true">&#x2192;</span>
               </a>
-              <a href="#contact" className="btn-outline button-text">
-                Let's Talk
+              <a
+                href={SITE.resumePath}
+                download
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-outline button-text"
+              >
+                Download Resume
+              </a>
+            </div>
+            <div className="hero-profiles" aria-label="Verified profiles">
+              <a href={SITE.github} target="_blank" rel="noopener noreferrer" className="hero-profile-link caption">
+                GitHub <span aria-hidden="true">&#x2197;</span>
+              </a>
+              <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" className="hero-profile-link caption">
+                LinkedIn <span aria-hidden="true">&#x2197;</span>
+              </a>
+              <a href={`mailto:${SITE.email}`} className="hero-profile-link caption">
+                Email <span aria-hidden="true">&#x2197;</span>
               </a>
             </div>
           </div>
         </div>
 
-        {/* Mini bento in hero */}
         <div className="hero-bento">
           <div className="hb-card hb-card--img">
             <picture>
@@ -60,32 +78,31 @@ const Hero = () => {
               <source srcSet="/raghu.webp" type="image/webp" />
               <img
                 src="/raghu.png"
-                alt="Raghunandhan T"
+                alt="Portrait of Raghunandhan T, Computer Science Engineering student"
                 width={1024}
                 height={1024}
-                 fetchPriority="high"
-                 style={{
-                   // Hand-tuned for the crop/framing of raghu.png and raghu.webp/avif; re-tune if those sources are re-cropped or replaced.
-                   transform: isMobile
-                     ? 'scale(1.1) translateX(0px) translateY(30px)'
+                fetchPriority="high"
+                style={{
+                  transform: isMobile
+                    ? 'scale(1.1) translateX(0px) translateY(30px)'
                     : 'scale(1.5) translateX(0px) translateY(50px)',
                   transformOrigin: 'center bottom',
-                  transition: 'transform 0.4s ease'
+                  transition: 'transform 0.4s ease',
                 }}
               />
             </picture>
-            <div className="hb-img-tag caption">RAGHUNANDHAN T — SWE</div>
+            <div className="hb-img-tag caption">RAGHUNANDHAN T &middot; SWE &rsquo;27</div>
           </div>
 
           <div className="hb-card hb-card--wide">
             <span className="hb-tag-line caption">
-              Java · React · Node.js · Next.js · Generative AI
+              Java &middot; React &middot; MySQL &middot; AWS &middot; Azure AI
             </span>
           </div>
         </div>
       </div>
 
-      <div className="hero-scroll-hint">
+      <div className="hero-scroll-hint" aria-hidden="true">
         <div className="scroll-bar" />
         <span className="caption">SCROLL</span>
       </div>
